@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Find Max Price - Shopping App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(3, 200px);
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .product {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0px 3px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🛒 Shopping Products</h1>
+
+  <div class="product-list" id="productList">
+
+  </div>
+
+  <button onclick="showMaxPrice()">Find Most Expensive Product</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    // Products array
+    const products = [
+      { name: "Shoes", price: 2500 },
+      { name: "Watch", price: 8000 },
+      { name: "Bag", price: 4500 },
+      { name: "Headphones", price: 3000 },
+      { name: "Laptop", price: 55000 },
+      { name: "Mobile", price: 38000 }
+    ];
+
+    // findMax function
+    function findMax(arr) {
+      return Math.max(...arr);
+    }
+
+    // Products display
+    const productList = document.getElementById("productList");
+    products.forEach(p => {
+      productList.innerHTML += `
+        <div class="product">
+          <h3>${p.name}</h3>
+          <p>Price: Rs. ${p.price}</p>
+        </div>
+      `;
+    });
+
+    // Button click par max price find karna
+    function showMaxPrice() {
+      const prices = products.map(p => p.price); // sab prices array me
+      const maxPrice = findMax(prices);
+      const maxProduct = products.find(p => p.price === maxPrice);
+
+      document.getElementById("result").innerText = 
+        `💎 Most Expensive: ${maxProduct.name} (Rs. ${maxProduct.price})`;
+    }
+  </script>
+
+</body>
+</html>
